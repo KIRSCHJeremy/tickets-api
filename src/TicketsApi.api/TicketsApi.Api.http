@@ -5,7 +5,4 @@ Accept: application/json
 
 ###
 
-GET {{TicketsApi.Api_HostAddress}}/weatherforecast/
-Accept: application/json
 
-###
