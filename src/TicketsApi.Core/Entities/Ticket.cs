@@ -1,0 +1,21 @@
+﻿using System.Xml.Linq;
+
+namespace TicketsApi.Core.Entities;
+
+public class Ticket
+{
+    public int Id { get; set; }
+    public required string Title { get; set; }
+    public string? Description { get; set; }
+    public TicketStatus Status { get; set; } = TicketStatus.Open;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? UpdatedAt { get; set; }
+
+    public int RequesterId { get; set; }
+    public User Requester { get; set; } = null!;
+
+    public int? AssignedAgentId { get; set; }
+    public User? AssignedAgent { get; set; }
+
+    public List<Comment> Comments { get; set; } = [];
+}
